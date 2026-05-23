@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - Suave Luxury</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <div class="logo">SUAVE LUXURY</div>
+        <a href="index.html" style="color: #d4af37; font-weight: 500"
+          >← Back to Shop</a
+        >
+      </div>
+    </nav>
+
+    <section class="cart-page">
+      <h2>Your Shopping Cart</h2>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="cart-total">
+          <h3>Total: <span id="cart-total">₦0</span></h3>
+        </div>
+
+        <div class="checkout-form">
+          <h3>Checkout Details</h3>
+          <form id="checkout-form">
+            <input
+              type="text"
+              id="full-name"
+              placeholder="Full Name"
+              required
+            />
+            <input
+              type="email"
+              id="email"
+              placeholder="Email Address"
+              required
+            />
+            <input type="tel" id="phone" placeholder="Phone Number" required />
+            <textarea
+              id="address"
+              placeholder="Delivery Address"
+              rows="3"
+              required
+            ></textarea>
+
+            <select id="payment-method">
+              <option value="">Select Payment Method</option>
+              <option value="bank">Bank Transfer</option>
+              <option value="cod">Cash on Delivery</option>
+              <option value="card">Card Payment</option>
+            </select>
+
+            <button type="submit" class="checkout-btn">Complete Order</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Load cart from localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const cartItemsEl = document.getElementById("cart-items");
+      const cartTotalEl = document.getElementById("cart-total");
+
+      function renderCart() {
+        cartItemsEl.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `<p class="empty-cart">Your cart is empty. <a href="index.html">Start Shopping</a></p>`;
+          cartTotalEl.textContent = "₦0";
+          return;
+        }
+
+        cart.forEach((item, index) => {
+          const priceNum = parseInt(item.price.replace(/[^0-9]/g, ""));
+          const itemTotal = priceNum * item.quantity;
+          total += itemTotal;
+
+          cartItemsEl.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p class="item-price">${item.price}</p>
+            </div>
+            
+            <div class="quantity-control">
+              <button onclick="changeQuantity(${index}, -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${index}, 1)">+</button>
+            </div>
+            
+            <p class="item-total">₦${itemTotal.toLocaleString()}</p>
+            
+            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+        });
+
+        cartTotalEl.textContent = "₦" + total.toLocaleString();
+      }
+
+      function changeQuantity(index, change) {
+        cart[index].quantity += change;
+        if (cart[index].quantity < 1) cart[index].quantity = 1;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      // Handle Checkout
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+          }
+          alert(
+            "🎉 Order placed successfully! We will contact you soon for confirmation.",
+          );
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        });
+
+      // Render cart when page loads
+      renderCart();
+    </script>
+  </body>
+</html>

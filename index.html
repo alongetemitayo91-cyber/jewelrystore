@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suave Luxury • Fine Jewelry</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">SUAVE LUXURY</div>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <a href="#">♡</a>
+          <a href="cart.html" id="cart-icon"
+            >🛍️ <span id="cart-count">0</span></a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>
+          Timeless Elegance,<br />
+          Crafted in Gold
+        </h1>
+        <p>Handcrafted fine jewelry that tells your story</p>
+        <a href="#collections" class="cta-button">Explore Collection</a>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="featured">
+      <h2>Signature Collections</h2>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- About, Testimonials, Footer remain the same -->
+    <section id="about" class="story">
+      <div class="story-content">
+        <h2>Handcrafted with Love in Lagos</h2>
+        <p>
+          Every piece is designed and crafted with meticulous attention to
+          detail using the finest materials. We believe jewelry should not only
+          adorn but also carry meaning and emotion.
+        </p>
+        <a href="#" class="secondary-button">Learn Our Story</a>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <p>"The quality is unmatched. I get compliments everywhere I go."</p>
+          <strong>— Aisha O.</strong>
+        </div>
+        <div class="testimonial">
+          <p>
+            "Bought my engagement ring here. The craftsmanship is incredible."
+          </p>
+          <strong>— Tobi &amp; Funke</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-image">
+          <img id="modal-image" src="" alt="" />
+        </div>
+        <div class="modal-info">
+          <h2 id="modal-title"></h2>
+          <p id="modal-price" class="modal-price"></p>
+          <p id="modal-description"></p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 Suave Luxury. Ibadan, Nigeria</p>
+        <div class="footer-links">
+          <a href="#">Instagram</a>
+          <a href="#">WhatsApp</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
