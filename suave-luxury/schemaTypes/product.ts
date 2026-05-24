@@ -43,5 +43,13 @@ export default {
         ],
       },
     },
+    {
+      name: 'inStock',
+      title: 'In Stock',
+      type: 'boolean',
+      description:
+        'Toggle this ON to allow customers to purchase. If OFF, product shows as "Out of Stock"',
+      initialValue: true,
+    },
   ],
 }
